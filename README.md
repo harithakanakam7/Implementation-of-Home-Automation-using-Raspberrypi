@@ -1,145 +1,71 @@
-# IMPLEMENTATION OF AN IoT-BASED APPLICATION USING RASPBERRY PI
+# Implementation of Home Automation using Raspberry Pi
 
-## Aim
+## AIM
+To implement a home automation system using Raspberry Pi Pico to control lighting, door access, security alarms, and fan operation using push buttons.
 
-To implement an IoT-based environmental monitoring application using Raspberry Pi and Python/MicroPython by acquiring sensor data, processing the data, and transmitting the information to an IoT platform for remote monitoring.
+## SCENARIO
+A smart room automation system is developed using Raspberry Pi Pico, where different appliances are controlled independently using push buttons. The user can switch the light ON/OFF, open and close the door using a servo motor, activate a security alarm using a buzzer, and control a fan using a stepper motor. This system demonstrates basic home automation using embedded programming.
 
----
+## COMPONENTS REQUIRED
 
-# Hardware / Software Tools Required
+### HARDWARE:
+- Raspberry Pi Pico
+- Push Buttons – 4
+- LED
+- Servo Motor
+- Buzzer
+- Stepper Motor
+- A4988 Stepper Motor Driver
+- Breadboard
+- Jumper Wires
+- External Power Supply
 
-* Raspberry Pi Pico W
-* DHT22 Temperature and Humidity Sensor
-* LED
-* 220Ω / 330Ω Resistor
-* Breadboard
-* Jumper Wires
-* Wokwi Online Simulator
-* MicroPython
-* Wi-Fi Network
-* IoT Cloud Platform / MQTT Broker
+### SOFTWARE:
+- MicroPython
+- Thonny IDE
 
-> **Note:** Raspberry Pi Pico W is used instead of the standard Raspberry Pi Pico because the Pico W provides built-in Wi-Fi connectivity required for the IoT application.
+## PIN CONNECTIONS
 
----
+| Component | Raspberry Pi Pico Pin |
+|---|---|
+| Push Button 1 (Light) | GP2 |
+| Push Button 2 (Door) | GP3 |
+| Push Button 3 (Alarm) | GP4 |
+| Push Button 4 (Fan) | GP5 |
+| LED | GP15 |
+| Servo Motor | GP16 |
+| Buzzer | GP17 |
+| Stepper STEP | GP18 |
+| Stepper DIR | GP19 |
+| Stepper ENABLE | GP20 |
 
-# Circuit Diagram
+## PROCEDURE
 
----
+1. Connect four push buttons to GPIO pins GP2, GP3, GP4, and GP5 of the Raspberry Pi Pico.
+2. Connect an LED to GP15 for lighting control.
+3. Connect the servo motor signal pin to GP16 for door opening and closing.
+4. Connect the buzzer to GP17 for security alarm indication.
+5. Connect the stepper motor driver pins STEP, DIR, and ENABLE to GP18, GP19, and GP20 respectively.
+6. Write the MicroPython program using Thonny IDE.
+7. Configure all GPIO pins and initialize the servo motor PWM signal.
+8. Run the program and press the corresponding push buttons to control the devices.
+9. Observe the device operations and status messages in the Thonny console.
 
-**To upload Wokwi circuit diagram**
+## WORKING PRINCIPLE
 
----
+The system operates using four independent push buttons:
 
-# Circuit Connections
+1. **Light Control:** Button 1 toggles the LED between ON and OFF states.
+2. **Door Control:** Button 2 rotates the servo motor to 90° to open the door and returns it to 0° to close the door.
+3. **Security Alarm:** Button 3 switches the buzzer ON or OFF.
+4. **Fan Control:** Button 4 enables or disables the stepper motor through the motor driver. Continuous step pulses are generated while the fan is ON.
 
+A debounce mechanism is implemented to prevent multiple detections from a single button press.
 
-
-# IoT Application
-
-The application implements a **Wi-Fi-based environmental monitoring system**.
-
-The system performs the following functions:
-
-```text
-DHT22 Sensor
-      ↓
-Raspberry Pi Pico W
-      ↓
-Read Temperature & Humidity
-      ↓
-Process Sensor Data
-      ↓
-Wi-Fi Connection
-      ↓
-IoT Cloud / MQTT Broker
-      ↓
-Remote Monitoring
-```
-
-The LED is used as a local status indicator. It turns ON when the measured temperature exceeds the predefined threshold.
-
----
-
-# Procedure
-
-## Step 1: Create the Wokwi Project
-
-1. Open the Wokwi online simulator.
-2. Create a new project using **Raspberry Pi Pico W**.
-3. Select **MicroPython** as the programming environment.
-4. Add the following components:
-
-   * Raspberry Pi Pico W
-   * DHT22 sensor
-   * LED
-   * Resistor
-5. Connect the components according to the circuit connection table.
-
-## Step 2: Connect the DHT22 Sensor
-
-1. Connect the VCC pin of the DHT22 to 3.3V.
-2. Connect the GND pin to GND.
-3. Connect the DATA pin to GPIO 15.
-4. Configure GPIO 15 as the sensor data input.
-
-## Step 3: Connect the LED
-
-1. Connect GPIO 14 to a 220Ω resistor.
-2. Connect the resistor to the LED anode.
-3. Connect the LED cathode to GND.
-4. The LED will act as a temperature threshold indicator.
-
-## Step 4: Configure Wi-Fi
-
-1. Configure the Wi-Fi credentials in the MicroPython program.
-2. Start the Wi-Fi interface of the Raspberry Pi Pico W.
-3. Connect the Pico W to the Wokwi simulated Wi-Fi network.
-4. Verify that the device obtains an IP address.
-5. Check the Serial Monitor for the Wi-Fi connection status.
-
-## Step 5: Read Sensor Data
-
-1. Initialize the DHT22 sensor.
-2. Read the temperature value.
-3. Read the humidity value.
-4. Display the values in the Serial Monitor.
-5. Compare the temperature value with the predefined threshold.
-
-## Step 6: Control the LED
-
-1. Define a temperature threshold.
-2. If the measured temperature is greater than the threshold, turn ON the LED.
-3. If the temperature is below the threshold, turn OFF the LED.
-4. Display the LED status in the Serial Monitor.
-
-## Step 7: Send Data to IoT Platform
-
-1. Establish a Wi-Fi connection.
-2. Connect the Raspberry Pi Pico W to the selected IoT platform or MQTT broker.
-3. Create suitable MQTT topics for temperature and humidity.
-4. Publish the sensor readings periodically.
-5. Monitor the published data using the cloud dashboard or MQTT client.
-
-## Step 8: Run the Simulation
-
-1. Start the Wokwi simulation.
-2. Observe the Wi-Fi connection message.
-3. Observe the temperature and humidity values.
-4. Change the DHT22 sensor values using the Wokwi controls.
-5. Observe the corresponding changes in the Serial Monitor.
-6. Verify the LED operation based on the temperature threshold.
-7. Verify that the sensor data is transmitted through the IoT communication channel.
-
----
-
-# Program
+## OUTPUT
+<img width="1918" height="1091" alt="image" src="https://github.com/user-attachments/assets/1afafc7b-4995-4954-b7b5-eb6de89b04a8" />
 
 
-# Observation
+## RESULT
 
-
-
-# Result
-
-The **IoT-based environmental monitoring application was successfully implemented using Raspberry Pi Pico W in the Wokwi simulation environment**. The DHT22 sensor was interfaced with the Raspberry Pi Pico W to acquire temperature and humidity data. The Pico W established Wi-Fi connectivity, processed the sensor readings, and provided the data for IoT-based remote monitoring. An LED was also controlled according to the predefined temperature threshold.
+The home automation system was successfully implemented using Raspberry Pi Pico and MicroPython. The LED, servo motor, buzzer, and stepper motor were controlled independently using four push buttons, demonstrating the basic operation of a smart home automation system.
